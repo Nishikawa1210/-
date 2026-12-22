@@ -1,839 +1,613 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101c35">
-<title>MARINE NEWS JAPAN</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d35">
+<title>MARINE NEWS JAPAN | 船舶・造船業界ニュース</title>
+<link rel="manifest" href="manifest.webmanifest">
 
 <style>
-* {
-  box-sizing: border-box;
+:root{
+ --navy:#101d35;--blue:#1e5a83;--cyan:#69c6d2;
+ --bg:#f3f6fa;--ink:#172338;--muted:#68778c;
+ --line:#e2e8f0;--white:#fff;
 }
-
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  background: #f1f4f8;
-  color: #172033;
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif
 }
-
-header {
-  background: #101c35;
-  color: white;
-  padding: 22px 16px;
+header{
+ background:linear-gradient(130deg,#101d35,#1b4567);
+ color:white;padding:24px 18px 20px
 }
-
-.header-title {
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: 1px;
+.wrap{max-width:1100px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:46px;height:46px;border-radius:14px;
+ background:#ffffff18;display:grid;place-items:center;font-size:25px
 }
-
-.header-sub {
-  font-size: 12px;
-  color: #b8c5dc;
-  margin-top: 5px;
+h1{font-size:21px;margin:0;letter-spacing:.08em}
+header p{margin:6px 0 0;color:#c8d8e8;font-size:13px}
+.topline{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;margin-top:20px;flex-wrap:wrap
 }
-
-.container {
-  padding: 15px;
-  max-width: 850px;
-  margin: auto;
+.date{font-size:13px;color:#d7e5f2}
+button,.tab{border:0;cursor:pointer;font:inherit}
+.refresh{
+ background:#fff;color:var(--navy);border-radius:999px;
+ padding:9px 15px;font-weight:700;font-size:13px
 }
-
-.status-area {
-  background: white;
-  padding: 13px;
-  border-radius: 10px;
-  margin-bottom: 12px;
-  font-size: 13px;
-  color: #526079;
+.refresh:disabled{opacity:.6;cursor:wait}
+main{max-width:1100px;margin:20px auto;padding:0 16px 40px}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:10px;margin-bottom:18px
 }
-
-.refresh-button {
-  width: 100%;
-  padding: 13px;
-  background: #173c70;
-  color: white;
-  border: none;
-  border-radius: 9px;
-  font-size: 15px;
-  font-weight: bold;
-  margin-bottom: 15px;
+.stat{
+ background:white;border:1px solid var(--line);
+ border-radius:14px;padding:14px
 }
-
-.refresh-button:disabled {
-  opacity: 0.5;
+.stat b{display:block;font-size:22px;color:var(--blue)}
+.stat span{font-size:12px;color:var(--muted)}
+.tabs{
+ display:flex;gap:8px;overflow:auto;padding:2px 0 12px;
+ scrollbar-width:thin
 }
-
-.search {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #ccd4df;
-  border-radius: 9px;
-  font-size: 15px;
-  margin-bottom: 12px;
+.tab{
+ white-space:nowrap;background:white;border:1px solid var(--line);
+ padding:9px 14px;border-radius:999px;color:#536176;font-size:13px
 }
-
-.tabs {
-  display: flex;
-  gap: 7px;
-  overflow-x: auto;
-  padding-bottom: 10px;
-  margin-bottom: 8px;
+.tab.active{background:var(--navy);border-color:var(--navy);color:white}
+.tools{display:flex;gap:9px;margin-bottom:14px}
+.tools input{
+ min-width:0;flex:1;border:1px solid var(--line);
+ border-radius:11px;padding:12px 14px;font:inherit;background:white
 }
-
-.tab {
-  white-space: nowrap;
-  border: 1px solid #ccd4df;
-  background: white;
-  padding: 9px 13px;
-  border-radius: 20px;
-  font-size: 12px;
-  color: #34435c;
+.layout{
+ display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px
 }
-
-.tab.active {
-  background: #173c70;
-  color: white;
-  border-color: #173c70;
+.section-head{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin:8px 0 12px
 }
-
-.section-title {
-  font-size: 16px;
-  font-weight: bold;
-  margin: 18px 0 10px;
+.section-head h2{font-size:17px;margin:0}
+.small{font-size:12px;color:var(--muted)}
+.news{display:grid;gap:11px}
+.article{
+ background:white;border:1px solid var(--line);
+ border-radius:15px;padding:16px
 }
-
-.news-card {
-  background: white;
-  padding: 15px;
-  border-radius: 11px;
-  margin-bottom: 11px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+.meta{
+ display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+ font-size:11px;color:var(--muted)
 }
-
-.news-category {
-  display: inline-block;
-  background: #e8eef8;
-  color: #173c70;
-  padding: 4px 8px;
-  border-radius: 5px;
-  font-size: 11px;
-  margin-bottom: 8px;
+.tag{
+ background:#eaf2f8;color:#225879;border-radius:5px;
+ padding:4px 7px;font-weight:700
 }
-
-.news-title {
-  font-size: 15px;
-  font-weight: bold;
-  line-height: 1.6;
-  margin-bottom: 8px;
+.newtag{
+ background:#e6f6ed;color:#187343;border-radius:5px;
+ padding:4px 7px;font-weight:700
 }
-
-.news-summary {
-  font-size: 13px;
-  color: #596579;
-  line-height: 1.6;
-  margin-bottom: 10px;
+.article h3{font-size:16px;line-height:1.5;margin:10px 0 7px}
+.article p{
+ font-size:13px;line-height:1.7;color:#526176;margin:0 0 12px
 }
-
-.news-info {
-  font-size: 11px;
-  color: #8791a2;
-  margin-bottom: 10px;
+.article-foot{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;flex-wrap:wrap
 }
-
-.news-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+.article a{font-size:12px;color:#17618b;text-decoration:none;font-weight:700}
+.save{
+ background:#f0f4f8;border-radius:8px;padding:7px 10px;
+ color:#34445b;font-size:12px
 }
-
-.news-link {
-  color: #1d579b;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: bold;
+.side{display:grid;gap:12px;align-content:start}
+.panel{
+ background:white;border:1px solid var(--line);
+ border-radius:15px;padding:16px
 }
-
-.favorite-button {
-  border: 1px solid #d5dce5;
-  background: white;
-  padding: 7px 11px;
-  border-radius: 7px;
-  font-size: 12px;
+.panel h2{font-size:15px;margin:0 0 12px}
+.panel p,.panel li{font-size:12px;line-height:1.7;color:#59677a}
+.panel ul{padding-left:18px;margin:0}
+.term{padding:10px 0;border-top:1px solid var(--line)}
+.term:first-of-type{border-top:0;padding-top:0}
+.term b{font-size:13px}
+.term p{margin:4px 0 0}
+.empty{
+ background:white;border:1px dashed #cbd5e1;
+ border-radius:14px;padding:28px;text-align:center;
+ color:var(--muted);font-size:13px
 }
-
-.empty {
-  background: white;
-  padding: 25px 15px;
-  text-align: center;
-  border-radius: 10px;
-  color: #7c8798;
-  font-size: 13px;
-  line-height: 1.7;
+.status{
+ background:#eaf2f8;border-radius:10px;padding:10px 12px;
+ color:#34536b;font-size:12px;line-height:1.6;margin-bottom:14px
 }
-
-footer {
-  text-align: center;
-  color: #929cac;
-  font-size: 11px;
-  padding: 25px 10px;
+footer{text-align:center;color:#8793a4;font-size:11px;padding:20px}
+@media(max-width:760px){
+ .layout{grid-template-columns:1fr}
+ .side{grid-template-columns:1fr 1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+ header{padding:20px 16px}
+ .side{grid-template-columns:1fr}
+ .article{padding:14px}
+ .stats{gap:8px}
+ .stat{padding:12px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="header-title">MARINE NEWS JAPAN</div>
-  <div class="header-sub">国内造船・舶用機器・海運業界ニュース</div>
+ <div class="wrap">
+  <div class="brand">
+   <div class="logo">⚓</div>
+   <div>
+    <h1>MARINE NEWS JAPAN</h1>
+    <p>船舶・造船・海事業界の総合ニュース</p>
+   </div>
+  </div>
+  <div class="topline">
+   <div class="date" id="today"></div>
+   <button class="refresh" id="refresh">↻ ニュースを更新</button>
+  </div>
+ </div>
 </header>
 
-<div class="container">
+<main>
+ <section class="stats">
+  <div class="stat"><b id="countAll">0</b><span>掲載ニュース</span></div>
+  <div class="stat"><b id="countToday">0</b><span>本日の新着</span></div>
+  <div class="stat"><b>9分野</b><span>ニュースカテゴリー</span></div>
+  <div class="stat"><b>1か月</b><span>記事保存期間</span></div>
+ </section>
 
-  <div class="status-area" id="status">
-    保存済みの記事を読み込んでいます。
-  </div>
+ <div class="tabs" id="tabs">
+  <button class="tab active" data-cat="すべて">すべて</button>
+  <button class="tab" data-cat="造船・新造船">造船・新造船</button>
+  <button class="tab" data-cat="エンジン・発電機">エンジン・発電機</button>
+  <button class="tab" data-cat="推進・舶用機器">推進・舶用機器</button>
+  <button class="tab" data-cat="船舶・海運">船舶・海運</button>
+  <button class="tab" data-cat="港湾・漁業">港湾・漁業</button>
+  <button class="tab" data-cat="環境・新技術">環境・新技術</button>
+  <button class="tab" data-cat="法規・検査">法規・検査</button>
+  <button class="tab" data-cat="企業・業界動向">企業・業界動向</button>
+  <button class="tab" data-cat="その他">その他</button>
+  <button class="tab" data-cat="保存済み">保存済み</button>
+ </div>
 
-  <button class="refresh-button" id="refreshButton" onclick="loadNews()">
-    ↻ ニュースを更新
-  </button>
+ <div class="tools">
+  <input id="search" placeholder="ニュース・会社名・キーワードを検索">
+  <button class="refresh" id="clear">クリア</button>
+ </div>
 
-  <input
-    class="search"
-    id="query"
-    type="search"
-    placeholder="キーワードで検索"
-  >
+ <div class="status" id="updateStatus">
+  保存済みの記事を表示しています。「ニュースを更新」から最新情報を取得できます。
+ </div>
 
-  <div class="tabs" id="tabs"></div>
+ <div class="layout">
+  <section>
+   <div class="section-head">
+    <h2 id="listTitle">注目ニュース</h2>
+    <span class="small" id="resultCount"></span>
+   </div>
+   <div class="news" id="news"></div>
+  </section>
 
-  <div id="newsList"></div>
+  <aside class="side">
+   <div class="panel">
+    <h2>今日のチェックポイント</h2>
+    <ul>
+     <li>新造船の受注・進水・引き渡し</li>
+     <li>主機・補機・発電機・船外機の動向</li>
+     <li>舶用機器・推進装置の新製品</li>
+     <li>造船所の設備投資・経営動向</li>
+     <li>海運・漁業・港湾の動向</li>
+     <li>燃料転換・環境規制への対応</li>
+     <li>船舶検査・法令・安全情報</li>
+    </ul>
+   </div>
 
-</div>
+   <div class="panel">
+    <h2>船舶用語ミニ解説</h2>
+    <div class="term">
+     <b>主機（Main Engine）</b>
+     <p>船を推進するための中心となるエンジン。</p>
+    </div>
+    <div class="term">
+     <b>補機（Auxiliary Engine）</b>
+     <p>発電機やポンプなどを駆動する補助機関。</p>
+    </div>
+    <div class="term">
+     <b>船外機</b>
+     <p>船体の外側に取り付ける、エンジンと推進装置が一体となった機関。</p>
+    </div>
+    <div class="term">
+     <b>二元燃料エンジン</b>
+     <p>複数種類の燃料を使用できるエンジン。</p>
+    </div>
+    <div class="term">
+     <b>EEDI</b>
+     <p>新造船のエネルギー効率を評価する指標。</p>
+    </div>
+    <div class="term">
+     <b>NOx Tier III</b>
+     <p>船舶ディーゼル機関の窒素酸化物排出規制。</p>
+    </div>
+   </div>
+
+   <div class="panel">
+    <h2>ニュース取得について</h2>
+    <p>国内関連のニュースを中心に検索します。検索結果には海外情報や国内企業の海外事業が含まれる場合があります。</p>
+    <p>記事の内容・日付・発表元は、必ずリンク先で確認してください。</p>
+    <p>取得した記事はこの端末のブラウザ内に保存されます。</p>
+   </div>
+  </aside>
+ </div>
+</main>
 
 <footer>
-  MARINE NEWS JAPAN<br>
-  国内船舶・造船業界ニュース
+ MARINE NEWS JAPAN · 船舶・造船・海事業界向け情報整理ツール<br>
+ 記事の内容・日付は必ずリンク先の一次情報でご確認ください。
 </footer>
 
 <script>
+"use strict";
 
-// ==================================
-// 基本設定
-// ==================================
+const STORAGE_KEY = "marineJapanArticles";
+const SAVED_KEY = "marineSaved";
+const KEEP_MONTHS = 1;
 
-const ARTICLE_KEY = "marineJapanArticles";
-const FAVORITE_KEY = "marineJapanSaved";
+const $ = id => document.getElementById(id);
 
-const CATEGORIES = [
-  "すべて",
-  "造船・新造船",
-  "舶用エンジン",
-  "推進・機器",
-  "海運・規制",
-  "保存済み"
+let articles = [];
+let category = "すべて";
+let saved = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+
+const todayJST = () =>
+ new Intl.DateTimeFormat("sv-SE", {
+  timeZone:"Asia/Tokyo",
+  year:"numeric",month:"2-digit",day:"2-digit"
+ }).format(new Date());
+
+$("today").textContent =
+ new Intl.DateTimeFormat("ja-JP", {
+  timeZone:"Asia/Tokyo",
+  year:"numeric",month:"long",day:"numeric",weekday:"short"
+ }).format(new Date()) + " 朝刊";
+
+function cutoffDate(){
+ const d = new Date();
+ d.setMonth(d.getMonth() - KEEP_MONTHS);
+ return d;
+}
+
+function cleanText(value){
+ const box = document.createElement("div");
+ box.innerHTML = String(value || "");
+ return (box.textContent || box.innerText || "")
+  .replace(/\s+/g," ").trim();
+}
+
+function esc(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function safeUrl(value){
+ try{
+  const u = new URL(value);
+  return u.protocol === "https:" ? u.href : "#";
+ }catch{
+  return "#";
+ }
+}
+
+function dateJST(value){
+ const d = new Date(value);
+ if(Number.isNaN(d.getTime())) return "";
+ return new Intl.DateTimeFormat("sv-SE",{
+  timeZone:"Asia/Tokyo",
+  year:"numeric",month:"2-digit",day:"2-digit"
+ }).format(d);
+}
+
+function classify(title,summary){
+ const s = (title+" "+summary).toLowerCase();
+
+ if(/船外機|船内機|船内外機|主機|補機|発電機|ディーゼルエンジン|ガスエンジン|舶用エンジン|船舶エンジン|engine|outboard|marine diesel|発動機/.test(s))
+  return "エンジン・発電機";
+
+ if(/プロペラ|推進器|減速機|クラッチ|軸系|ポンプ|バルブ|過給機|ターボ|熱交換器|舶用機器|船用品|航海計器|配電盤|モーター|motor|propeller/.test(s))
+  return "推進・舶用機器";
+
+ if(/造船|新造船|進水|引き渡し|引渡し|建造|造船所|ドック|船台|船体|船級|修繕船/.test(s))
+  return "造船・新造船";
+
+ if(/港湾|漁港|漁船|漁業|水産|底引き|流し網|港|岸壁|フェリーターミナル/.test(s))
+  return "港湾・漁業";
+
+ if(/水素|アンモニア|メタノール|lng燃料|脱炭素|カーボン|co2|温室効果ガス|電動船|ハイブリッド|自動運航|無人運航|代替燃料|バイオ燃料/.test(s))
+  return "環境・新技術";
+
+ if(/国土交通省|海事局|船舶安全法|船舶検査|jg|nk|imo|法改正|規則改正|規制|no x|nox|sox|条約|検査/.test(s))
+  return "法規・検査";
+
+ if(/海運|内航|外航|コンテナ船|タンカー|貨物船|ばら積み|自動車運搬船|船員|航路|運航|物流|海難|事故/.test(s))
+  return "船舶・海運";
+
+ if(/決算|業績|提携|買収|出資|投資|新工場|設備投資|事業|メーカー|企業|ヤンマー|三井e&s|ダイハツディーゼル|スズキ|ヤマハ/.test(s))
+  return "企業・業界動向";
+
+ return "その他";
+}
+
+function loadArticles(){
+ try{
+  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  articles = Array.isArray(data) ? data : [];
+ }catch{
+  articles = [];
+ }
+ articles = removeExpired(articles);
+}
+
+function removeExpired(list){
+ const cutoff = cutoffDate();
+ return list.filter(a=>{
+  const d = new Date(a.date);
+  return a.url && !Number.isNaN(d.getTime()) && d >= cutoff;
+ });
+}
+
+function saveArticles(){
+ articles = removeExpired(articles);
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(articles));
+}
+
+function isToday(article){
+ return article.date === todayJST();
+}
+
+function mergeArticles(incoming){
+ const map = new Map();
+
+ for(const a of articles){
+  if(a.url) map.set(a.url,a);
+ }
+
+ let added = 0;
+
+ for(const a of incoming){
+  if(!a.url || a.url === "#") continue;
+
+  if(!map.has(a.url)){
+   map.set(a.url,a);
+   added++;
+  }else{
+   const old = map.get(a.url);
+   map.set(a.url,{
+    ...old,
+    ...a,
+    saved:old.saved || a.saved
+   });
+  }
+ }
+
+ articles = removeExpired([...map.values()]);
+ articles.sort((a,b)=>{
+  const today = todayJST();
+  const at = a.date === today ? 1 : 0;
+  const bt = b.date === today ? 1 : 0;
+  if(at !== bt) return bt-at;
+  return new Date(b.date)-new Date(a.date);
+ });
+
+ saveArticles();
+ return added;
+}
+
+function render(){
+ const q = $("search").value.trim().toLowerCase();
+
+ let list = articles.filter(a=>{
+  const categoryOK =
+   category === "すべて" ||
+   a.cat === category ||
+   (category === "保存済み" && saved.includes(a.url));
+
+  const searchOK = !q ||
+   [a.title,a.summary,a.cat,a.source,a.area]
+    .join(" ").toLowerCase().includes(q);
+
+  return categoryOK && searchOK;
+ });
+
+ const todayCount = articles.filter(isToday).length;
+ $("countAll").textContent = articles.length;
+ $("countToday").textContent = todayCount;
+ $("resultCount").textContent = list.length + "件";
+ $("listTitle").textContent =
+  category === "すべて" ? "注目ニュース" : category;
+
+ list.sort((a,b)=>{
+  const at = a.date === todayJST() ? 1 : 0;
+  const bt = b.date === todayJST() ? 1 : 0;
+  if(at !== bt) return bt-at;
+  return new Date(b.date)-new Date(a.date);
+ });
+
+ $("news").innerHTML = list.length ? list.map(a=>`
+  <article class="article">
+   <div class="meta">
+    <span class="tag">${esc(a.cat)}</span>
+    <span>${esc(a.area || "国内関連")}</span>
+    <span>${esc(a.date)}</span>
+    ${isToday(a) ? '<span class="newtag">本日</span>' : ""}
+   </div>
+   <h3>${esc(a.title)}</h3>
+   <p>${esc(a.summary || "記事の詳細は出典リンクからご確認ください。")}</p>
+   <div class="article-foot">
+    <a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener noreferrer">
+     出典・詳細を確認 ↗（${esc(a.source || "ニュース")}）
+    </a>
+    <button class="save" data-save="${esc(a.url)}">
+     ${saved.includes(a.url) ? "★ 保存済み" : "☆ 保存"}
+    </button>
+   </div>
+  </article>
+ `).join("") :
+ `<div class="empty">該当するニュースがありません。<br>ニュースを更新して最新情報を取得してください。</div>`;
+}
+
+$("tabs").addEventListener("click",e=>{
+ const b = e.target.closest("button[data-cat]");
+ if(!b) return;
+ category = b.dataset.cat;
+ document.querySelectorAll(".tab").forEach(x=>
+  x.classList.toggle("active",x===b)
+ );
+ render();
+});
+
+$("news").addEventListener("click",e=>{
+ const b = e.target.closest("[data-save]");
+ if(!b) return;
+ const url = b.dataset.save;
+ saved = saved.includes(url)
+  ? saved.filter(x=>x!==url)
+  : [...saved,url];
+ localStorage.setItem(SAVED_KEY,JSON.stringify(saved));
+ render();
+});
+
+$("search").addEventListener("input",render);
+$("clear").onclick=()=>{
+ $("search").value="";
+ render();
+};
+
+/*
+ Googleニュースの日本向けRSS検索。
+ 検索テーマを分けて取得し、記事の重複をURLで除外する。
+*/
+const SEARCHES = [
+ "日本 造船所 新造船 受注 建造 進水 引き渡し",
+ "日本 船舶 主機 補機 発電機 舶用エンジン",
+ "日本 船外機 船内機 船内外機 マリンエンジン",
+ "日本 舶用機器 ポンプ バルブ プロペラ 推進装置",
+ "日本 海運 内航船 外航船 フェリー 貨物船",
+ "日本 漁船 漁業 漁港 港湾 船舶",
+ "日本 船舶 水素 アンモニア LNG メタノール 電動船",
+ "日本 船舶安全法 JG NK IMO 船舶検査 規制",
+ "日本 造船会社 舶用メーカー 設備投資 経営 提携",
+ "日本 船舶 修繕 整備 保守 海難事故 安全",
+ "ヤンマー 舶用エンジン 船外機 新製品",
+ "ダイハツディーゼル 舶用エンジン 発電機",
+ "三井E&S 舶用エンジン 船舶",
+ "ヤマハ スズキ トーハツ ホンダ 船外機"
 ];
 
-const FEEDS = [
-  {
-    cat: "造船・新造船",
-    query: "国内 造船所 新造船 受注 建造 進水 引き渡し"
-  },
-  {
-    cat: "舶用エンジン",
-    query: "日本 舶用エンジン ヤンマー ダイハツディーゼル 三井E&S"
-  },
-  {
-    cat: "推進・機器",
-    query: "国内 船舶 推進装置 プロペラ 舶用機器 発電機 船外機"
-  },
-  {
-    cat: "海運・規制",
-    query: "日本 海運 国土交通省 海事局 船舶安全法 JG NK"
-  }
-];
-
-let articles = loadSavedArticles();
-
-let favorites = JSON.parse(
-  localStorage.getItem(FAVORITE_KEY) || "[]"
-);
-
-let currentCategory = "すべて";
-
-
-// ==================================
-// 保存データ読み込み
-// ==================================
-
-function loadSavedArticles() {
-  try {
-    const data = JSON.parse(
-      localStorage.getItem(ARTICLE_KEY) || "[]"
-    );
-
-    return Array.isArray(data) ? data : [];
-
-  } catch (error) {
-    return [];
-  }
+function googleRssUrl(query){
+ return "https://news.google.com/rss/search?q=" +
+  encodeURIComponent(query + " when:30d") +
+  "&hl=ja&gl=JP&ceid=JP:ja";
 }
 
+async function fetchFeed(query){
+ const rss = googleRssUrl(query);
+ const api = "https://api.rss2json.com/v1/api.json?rss_url=" +
+  encodeURIComponent(rss);
 
-// ==================================
-// 日付処理
-// ==================================
+ const response = await fetch(api);
+ if(!response.ok) throw new Error("RSS取得エラー");
 
-function getOneMonthAgo() {
-  const date = new Date();
-  date.setMonth(date.getMonth() - 1);
-  return date;
+ const data = await response.json();
+ if(data.status !== "ok") throw new Error("RSS変換エラー");
+
+ return (data.items || []).map(item=>{
+  const title = cleanText(item.title);
+  const summary = cleanText(item.description).slice(0,350);
+  const date = dateJST(item.pubDate);
+  const url = safeUrl(item.link);
+
+  if(!title || !date || url === "#") return null;
+
+  return {
+   cat:classify(title,summary),
+   area:"国内関連",
+   date,
+   title,
+   summary,
+   source:cleanText(data.feed?.title || "Googleニュース"),
+   url
+  };
+ }).filter(Boolean);
 }
 
-function isWithinOneMonth(dateString) {
-  const date = new Date(dateString);
+async function refresh(){
+ const button = $("refresh");
+ button.disabled = true;
+ button.textContent = "取得中…";
+ $("updateStatus").textContent =
+  "複数のニュース検索先から記事を取得しています。しばらくお待ちください。";
 
-  if (!Number.isFinite(date.getTime())) {
-    return false;
+ let found = [];
+ let success = 0;
+ let errors = 0;
+
+ try{
+  for(const query of SEARCHES){
+   try{
+    const items = await fetchFeed(query);
+    found.push(...items);
+    success++;
+   }catch(error){
+    errors++;
+   }
   }
 
-  return date >= getOneMonthAgo();
-}
+  if(found.length){
+   const added = mergeArticles(found);
+   category = "すべて";
+   document.querySelectorAll(".tab").forEach(x=>
+    x.classList.toggle("active",x.dataset.cat==="すべて")
+   );
 
-function isToday(dateString) {
-  const date = new Date(dateString);
-
-  if (!Number.isFinite(date.getTime())) {
-    return false;
+   $("updateStatus").textContent =
+    `取得完了：${found.length}件の検索結果を確認し、新着${added}件を追加しました。`+
+    `（成功${success}検索／失敗${errors}検索）。既存記事は保存期間内なら維持しています。`;
+  }else{
+   articles = removeExpired(articles);
+   saveArticles();
+   $("updateStatus").textContent =
+    "新しい記事を取得できませんでした。通信環境または取得元の制限が考えられます。保存済みの記事は維持しています。";
   }
-
-  const formatter = new Intl.DateTimeFormat("ja-JP", {
-    timeZone: "Asia/Tokyo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  });
-
-  return formatter.format(date) === formatter.format(new Date());
-}
-
-function formatDate(dateString) {
-  const date = new Date(dateString);
-
-  if (!Number.isFinite(date.getTime())) {
-    return "日付不明";
-  }
-
-  return new Intl.DateTimeFormat("ja-JP", {
-    timeZone: "Asia/Tokyo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit"
-  }).format(date);
-}
-
-
-// ==================================
-// 古い記事の削除
-// ==================================
-
-function removeExpiredArticles() {
-
-  articles = articles.filter(article =>
-    isWithinOneMonth(article.date)
-  );
-
-  saveArticles();
-}
-
-
-// ==================================
-// 記事保存
-// ==================================
-
-function saveArticles() {
-
-  localStorage.setItem(
-    ARTICLE_KEY,
-    JSON.stringify(articles)
-  );
-
-}
-
-function saveFavorites() {
-
-  localStorage.setItem(
-    FAVORITE_KEY,
-    JSON.stringify(favorites)
-  );
-
-}
-
-
-// ==================================
-// 記事の重複防止
-// ==================================
-
-function mergeArticles(oldArticles, newArticles) {
-
-  const articleMap = new Map();
-
-  [...oldArticles, ...newArticles].forEach(article => {
-
-    const key = article.url || article.title;
-
-    if (!key) return;
-
-    if (!articleMap.has(key)) {
-      articleMap.set(key, article);
-    }
-
-  });
-
-  return Array.from(articleMap.values())
-    .filter(article => isWithinOneMonth(article.date))
-    .sort((a, b) =>
-      new Date(b.date) - new Date(a.date)
-    );
-
-}
-
-
-// ==================================
-// RSS取得
-// ==================================
-
-async function getFeedArticles(feed) {
-
-  const cutoff = getOneMonthAgo();
-
-  const cutoffText = [
-    cutoff.getFullYear(),
-    String(cutoff.getMonth() + 1).padStart(2, "0"),
-    String(cutoff.getDate()).padStart(2, "0")
-  ].join("-");
-
-  const searchQuery =
-    feed.query + " after:" + cutoffText;
-
-  const rssURL =
-    "https://news.google.com/rss/search?q=" +
-    encodeURIComponent(searchQuery) +
-    "&hl=ja&gl=JP&ceid=JP:ja";
-
-  const apiURL =
-    "https://api.rss2json.com/v1/api.json?rss_url=" +
-    encodeURIComponent(rssURL);
-
-  const response = await fetch(apiURL);
-
-  if (!response.ok) {
-    throw new Error("RSS取得に失敗しました");
-  }
-
-  const data = await response.json();
-
-  if (data.status !== "ok") {
-    throw new Error("RSSデータが正常ではありません");
-  }
-
-  return (data.items || [])
-    .map(item => {
-
-      const date = item.pubDate || "";
-
-      return {
-        cat: feed.cat,
-        title: item.title || "",
-        summary: (item.description || "")
-          .replace(/<[^>]*>/g, " ")
-          .replace(/&nbsp;/g, " ")
-          .replace(/&amp;/g, "&")
-          .trim()
-          .slice(0, 250),
-        date: date,
-        source: data.feed?.title || "Googleニュース",
-        url: item.link || ""
-      };
-
-    })
-    .filter(article =>
-      article.title &&
-      article.url &&
-      isWithinOneMonth(article.date)
-    );
-
-}
-
-
-// ==================================
-// ニュース更新
-// ==================================
-
-async function loadNews() {
-
-  const status = document.getElementById("status");
-  const button = document.getElementById("refreshButton");
-
-  button.disabled = true;
-
-  status.textContent = "国内ニュースを取得しています...";
-
-  // 保存済みの記事を先に整理
-  removeExpiredArticles();
-
-  let newArticles = [];
-  let successCount = 0;
-
-  for (const feed of FEEDS) {
-
-    try {
-
-      const results = await getFeedArticles(feed);
-
-      newArticles = newArticles.concat(results);
-
-      successCount++;
-
-    } catch (error) {
-
-      console.log(feed.cat + "の取得失敗:", error);
-
-    }
-
-  }
-
-  // すべての取得に失敗した場合
-  if (successCount === 0) {
-
-    status.textContent =
-      "ニュースを取得できませんでした。保存済みの記事を表示しています。";
-
-    render();
-
-    button.disabled = false;
-
-    return;
-
-  }
-
-  // 新着記事を既存記事に追加
-  const beforeCount = articles.length;
-
-  articles = mergeArticles(
-    articles,
-    newArticles
-  );
-
-  saveArticles();
-
-  const addedCount = articles.length - beforeCount;
-
-  if (addedCount > 0) {
-
-    status.textContent =
-      "更新完了：新着記事 " + addedCount + "件を追加しました。";
-
-  } else {
-
-    status.textContent =
-      "新着記事はありません。保存済みの記事を表示しています。";
-
-  }
-
-  render();
-
+ }catch(error){
+  $("updateStatus").textContent =
+   "更新中にエラーが発生しました。保存済みの記事は維持しています。";
+ }finally{
   button.disabled = false;
-
-}
-
-
-// ==================================
-// カテゴリー表示
-// ==================================
-
-function renderTabs() {
-
-  const tabs = document.getElementById("tabs");
-
-  tabs.innerHTML = "";
-
-  CATEGORIES.forEach(category => {
-
-    const button = document.createElement("button");
-
-    button.className =
-      "tab" +
-      (currentCategory === category ? " active" : "");
-
-    button.textContent = category;
-
-    button.onclick = () => {
-
-      currentCategory = category;
-
-      renderTabs();
-      render();
-
-    };
-
-    tabs.appendChild(button);
-
-  });
-
-}
-
-
-// ==================================
-// お気に入り
-// ==================================
-
-function toggleFavorite(url) {
-
-  if (favorites.includes(url)) {
-
-    favorites = favorites.filter(item => item !== url);
-
-  } else {
-
-    favorites.push(url);
-
-  }
-
-  saveFavorites();
-
+  button.textContent = "↻ ニュースを更新";
   render();
-
+ }
 }
 
+$("refresh").onclick=refresh;
 
-// ==================================
-// ニュース表示
-// ==================================
-
-function render() {
-
-  const list = document.getElementById("newsList");
-
-  const keyword = document
-    .getElementById("query")
-    .value
-    .trim()
-    .toLowerCase();
-
-  // 期限切れの記事を整理
-  removeExpiredArticles();
-
-  let filtered = [...articles];
-
-  // カテゴリー絞り込み
-  if (currentCategory === "保存済み") {
-
-    filtered = filtered.filter(article =>
-      favorites.includes(article.url)
-    );
-
-  } else if (currentCategory !== "すべて") {
-
-    filtered = filtered.filter(article =>
-      article.cat === currentCategory
-    );
-
-  }
-
-  // キーワード検索
-  if (keyword) {
-
-    filtered = filtered.filter(article => {
-
-      const text =
-        article.title + " " +
-        article.summary + " " +
-        article.source;
-
-      return text.toLowerCase().includes(keyword);
-
-    });
-
-  }
-
-  // 当日の記事を先に表示
-  filtered.sort((a, b) => {
-
-    const todayA = isToday(a.date) ? 1 : 0;
-    const todayB = isToday(b.date) ? 1 : 0;
-
-    if (todayA !== todayB) {
-      return todayB - todayA;
-    }
-
-    return new Date(b.date) - new Date(a.date);
-
-  });
-
-  list.innerHTML = "";
-
-  if (filtered.length === 0) {
-
-    list.innerHTML =
-      '<div class="empty">' +
-      '該当するニュースはありません。<br>' +
-      '新着記事が取得されるまでお待ちください。' +
-      '</div>';
-
-    return;
-
-  }
-
-  const todayArticles = filtered.filter(article =>
-    isToday(article.date)
-  );
-
-  const olderArticles = filtered.filter(article =>
-    !isToday(article.date)
-  );
-
-  if (todayArticles.length > 0) {
-
-    const heading = document.createElement("div");
-
-    heading.className = "section-title";
-    heading.textContent = "本日のニュース";
-
-    list.appendChild(heading);
-
-    todayArticles.forEach(article =>
-      list.appendChild(createNewsCard(article))
-    );
-
-  }
-
-  if (olderArticles.length > 0) {
-
-    const heading = document.createElement("div");
-
-    heading.className = "section-title";
-
-    heading.textContent = "過去1か月以内の記事";
-
-    list.appendChild(heading);
-
-    olderArticles.forEach(article =>
-      list.appendChild(createNewsCard(article))
-    );
-
-  }
-
-}
-
-
-// ==================================
-// ニュースカード作成
-// ==================================
-
-function createNewsCard(article) {
-
-  const card = document.createElement("div");
-
-  card.className = "news-card";
-
-  const category = document.createElement("div");
-
-  category.className = "news-category";
-  category.textContent = article.cat;
-
-  const title = document.createElement("div");
-
-  title.className = "news-title";
-  title.textContent = article.title;
-
-  const summary = document.createElement("div");
-
-  summary.className = "news-summary";
-  summary.textContent = article.summary;
-
-  const info = document.createElement("div");
-
-  info.className = "news-info";
-
-  info.textContent =
-    formatDate(article.date) +
-    " ｜ " +
-    article.source;
-
-  const actions = document.createElement("div");
-
-  actions.className = "news-actions";
-
-  const link = document.createElement("a");
-
-  link.className = "news-link";
-  link.href = article.url;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.textContent = "記事を読む →";
-
-  const favorite = document.createElement("button");
-
-  favorite.className = "favorite-button";
-
-  favorite.textContent =
-    favorites.includes(article.url)
-      ? "★ 保存済み"
-      : "☆ 保存";
-
-  favorite.onclick = () =>
-    toggleFavorite(article.url);
-
-  actions.appendChild(link);
-  actions.appendChild(favorite);
-
-  card.appendChild(category);
-  card.appendChild(title);
-
-  if (article.summary) {
-    card.appendChild(summary);
-  }
-
-  card.appendChild(info);
-  card.appendChild(actions);
-
-  return card;
-
-}
-
-
-// ==================================
-// 検索入力
-// ==================================
-
-document
-  .getElementById("query")
-  .addEventListener("input", render);
-
-
-// ==================================
-// アプリ起動時
-// ==================================
-
-renderTabs();
-
-removeExpiredArticles();
-
+loadArticles();
 render();
 
-
-// 起動時にニュースを更新
-loadNews();
-
+if("serviceWorker" in navigator &&
+ location.protocol.startsWith("http")){
+ navigator.serviceWorker.register("./sw.js").catch(()=>{});
+}
 </script>
-
 </body>
 </html>
