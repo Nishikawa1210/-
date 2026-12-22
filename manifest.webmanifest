@@ -1,0 +1,9 @@
+{
+  "name": "MARINE NEWS｜船舶・造船ニュース",
+  "short_name": "MARINE NEWS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#101d35",
+  "icons": []
+}

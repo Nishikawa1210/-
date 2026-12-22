@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d35">
+<title>MARINE NEWS | 船舶・造船ニュース</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#101d35;--blue:#1e5a83;--cyan:#69c6d2;--bg:#f3f6fa;--ink:#172338;--muted:#68778c;--line:#e2e8f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif}
+header{background:linear-gradient(130deg,#101d35,#1b4567);color:white;padding:24px 18px 20px}
+.wrap{max-width:1050px;margin:auto} .brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:#ffffff18;display:grid;place-items:center;font-size:25px}
+h1{font-size:21px;margin:0;letter-spacing:.08em}header p{margin:6px 0 0;color:#c8d8e8;font-size:13px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}.date{font-size:13px;color:#d7e5f2}
+button,.tab{border:0;cursor:pointer;font:inherit}.refresh{background:#fff;color:var(--navy);border-radius:999px;padding:9px 15px;font-weight:700;font-size:13px}
+main{max-width:1050px;margin:20px auto;padding:0 16px 40px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{display:block;font-size:22px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.tab{white-space:nowrap;background:white;border:1px solid var(--line);padding:9px 14px;border-radius:999px;color:#536176;font-size:13px}.tab.active{background:var(--navy);border-color:var(--navy);color:white}
+.tools{display:flex;gap:9px;margin-bottom:14px}.tools input{min-width:0;flex:1;border:1px solid var(--line);border-radius:11px;padding:12px 14px;font:inherit;background:white}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}.section-head h2{font-size:17px;margin:0}.small{font-size:12px;color:var(--muted)}
+.news{display:grid;gap:11px}.article{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--muted)}.tag{background:#eaf2f8;color:#225879;border-radius:5px;padding:4px 7px;font-weight:700}.article h3{font-size:16px;line-height:1.5;margin:10px 0 7px}.article p{font-size:13px;line-height:1.7;color:#526176;margin:0 0 12px}.article-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}.article a{font-size:12px;color:#17618b;text-decoration:none;font-weight:700}.save{background:#f0f4f8;border-radius:8px;padding:7px 10px;color:#34445b;font-size:12px}
+.side{display:grid;gap:12px;align-content:start}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.panel h2{font-size:15px;margin:0 0 12px}.panel p,.panel li{font-size:12px;line-height:1.7;color:#59677a}.panel ul{padding-left:18px;margin:0}.term{padding:10px 0;border-top:1px solid var(--line)}.term:first-of-type{border-top:0;padding-top:0}.term b{font-size:13px}.term p{margin:4px 0 0}
+.empty{background:white;border:1px dashed #cbd5e1;border-radius:14px;padding:28px;text-align:center;color:var(--muted);font-size:13px}
+footer{text-align:center;color:#8793a4;font-size:11px;padding:20px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){header{padding:20px 16px}.side{grid-template-columns:1fr}.article{padding:14px}.stats{gap:8px}.stat{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div class="logo">⚓</div><div><h1>MARINE NEWS</h1><p>船舶・造船業界のニュース＆専門用語</p></div></div>
+ <div class="topline"><div class="date" id="today"></div><button class="refresh" id="refresh">↻ ニュースを更新</button></div>
+</div></header>
+<main>
+ <section class="stats">
+  <div class="stat"><b id="countAll">8</b><span>掲載ニュース</span></div>
+  <div class="stat"><b>4</b><span>ニュース分野</span></div>
+  <div class="stat"><b>国内・海外</b><span>対象エリア</span></div>
+  <div class="stat"><b>毎朝</b><span>確認の目安</span></div>
+ </section>
+ <div class="tabs" id="tabs">
+  <button class="tab active" data-cat="すべて">すべて</button><button class="tab" data-cat="造船・新造船">造船・新造船</button><button class="tab" data-cat="舶用エンジン">舶用エンジン</button><button class="tab" data-cat="推進・機器">推進・機器</button><button class="tab" data-cat="海運・規制">海運・規制</button><button class="tab" data-cat="保存済み">保存済み</button>
+ </div>
+ <div class="tools"><input id="search" placeholder="ニュース・会社名・キーワードを検索"><button class="refresh" id="clear">クリア</button></div>
+ <div class="layout">
+  <section><div class="section-head"><h2 id="listTitle">今日の注目ニュース</h2><span class="small" id="resultCount"></span></div><div class="news" id="news"></div></section>
+  <aside class="side">
+   <div class="panel"><h2>今日のチェックポイント</h2><ul><li>新造船の受注・進水・引き渡し</li><li>主機・補機・発電機の新技術</li><li>燃料転換と環境規制への対応</li><li>造船所の設備投資・経営動向</li></ul></div>
+   <div class="panel"><h2>船舶用語ミニ解説</h2>
+    <div class="term"><b>EEDI</b><p>新造船のエネルギー効率を評価する指標。数値が小さいほど効率が高い。</p></div>
+    <div class="term"><b>NOx Tier III</b><p>船舶ディーゼル機関の窒素酸化物排出規制の段階。対象海域・船舶などに適用条件がある。</p></div>
+    <div class="term"><b>二元燃料エンジン</b><p>重油・軽油などの液体燃料と、LNGなど別種の燃料を使えるエンジン。</p></div>
+    <div class="term"><b>LNGバンカリング船</b><p>他船へLNG燃料を供給するための船。</p></div>
+   </div>
+   <div class="panel"><h2>更新について</h2><p id="updateStatus">初期ニュースを表示中です。更新ボタンから公開RSSを取得できます（取得元の仕様・通信環境により取得できない場合があります）。</p><p>記事の掲載日と出来事の日付は、記事本文・リンク先で確認してください。</p></div>
+  </aside>
+ </div>
+</main>
+<footer>MARINE NEWS · 船舶・造船業界向け情報整理ツール<br>記事の内容・日付は必ずリンク先の一次情報でご確認ください。</footer>
+<script>
+const initial = [
+{cat:"造船・新造船",area:"国内",date:"2026-12-21",title:"三菱造船、海上保安庁の練習船「ふじ」を引き渡し",summary:"三菱重工業下関造船所で建造された海上保安庁向けの国際業務対応型練習船が引き渡された。国内造船所の建造実績として注目。",source:"三菱重工業",url:"https://www.mhi.com/jp/news/26122102.html"},
+{cat:"造船・新造船",area:"国内",date:"2026-12-22",title:"JMU、21万重量トン型ばら積み貨物船「NAGISA」を引き渡し",summary:"津事業所で建造された大型ばら積み貨物船。省エネ性能や環境規制への対応がポイント。",source:"業界報道",url:"https://www.jmuc.co.jp/"},
+{cat:"造船・新造船",area:"国内",date:"2026-12-21",title:"常石三保造船、新潟工場の大型クレーンを更新",summary:"大型ブロックや重量物の取り扱い能力向上につながる設備更新。造船所の生産能力・設備投資の動向として注目。",source:"業界報道",url:"https://www.tsuneishi.co.jp/"},
+{cat:"舶用エンジン",area:"海外",date:"2026-12-22",title:"アンモニア二元燃料主機、実航海でアンモニア運転の実績",summary:"アンモニア燃料を利用する大型舶用エンジンの実運用が進展。燃料供給設備、安全対策、燃焼制御が今後の焦点。",source:"業界報道",url:"https://www.everllence.com/"},
+{cat:"舶用エンジン",area:"国内・海外",date:"2026-12-21",title:"WinGDと三井E&S、舶用エンジン分野で新たなライセンス契約",summary:"LNG二元燃料エンジンを含む製品展開や、将来の代替燃料対応に関する協業動向。",source:"業界報道",url:"https://www.wingd.com/"},
+{cat:"造船・新造船",area:"海外",date:"2026-12-21",title:"HD Hyundai、年間受注目標を達成",summary:"韓国造船大手の受注動向。世界の造船需要や船種別の受注競争を把握する材料となる。",source:"業界報道",url:"https://www.hd.com/"},
+{cat:"造船・新造船",area:"海外",date:"2026-12-21",title:"中国・Hengli Heavy Industries、受注残が長期化",summary:"大型造船所の建造枠が先々まで埋まる動き。世界の建造能力や納期にも関係する。",source:"業界報道",url:"https://www.hengli.com/"},
+{cat:"海運・規制",area:"海外",date:"2026-12-22",title:"LNG燃料供給船2隻を発注、2029年引き渡し予定",summary:"LNGバンカリング船の新造計画。LNG燃料船の普及と燃料供給インフラ整備の動向として注目。",source:"業界報道",url:"https://www.avenirlng.com/"}
+];
+let articles=[...initial], category="すべて", saved=JSON.parse(localStorage.getItem("marineSaved")||"[]");
+const $=id=>document.getElementById(id);
+$("today").textContent=new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"short"}).format(new Date())+" 朝刊";
+function render(){
+ let q=$("search").value.trim().toLowerCase();
+ let list=articles.filter(a=>(category==="すべて"||a.cat===category||(category==="保存済み"&&saved.includes(a.title)))&&(!q||[a.title,a.summary,a.cat,a.area,a.source].join(" ").toLowerCase().includes(q)));
+ $("countAll").textContent=articles.length;$("resultCount").textContent=list.length+"件";
+ $("listTitle").textContent=category==="すべて"?"今日の注目ニュース":category;
+ $("news").innerHTML=list.length?list.map((a,i)=>`<article class="article"><div class="meta"><span class="tag">${esc(a.cat)}</span><span>${esc(a.area)}</span><span>${esc(a.date)}</span></div><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p><div class="article-foot"><a href="${safeUrl(a.url)}" target="_blank" rel="noopener">出典・詳細を確認 ↗（${esc(a.source)}）</a><button class="save" data-save="${escAttr(a.title)}">${saved.includes(a.title)?"★ 保存済み":"☆ 保存"}</button></div></article>`).join(""):'<div class="empty">該当するニュースがありません。</div>';
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escAttr(s){return esc(s)}
+function safeUrl(u){try{let x=new URL(u);return x.protocol==="https:"?x.href:"#"}catch{return "#"}}
+$("tabs").addEventListener("click",e=>{let b=e.target.closest("button[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("news").addEventListener("click",e=>{let b=e.target.closest("[data-save]");if(!b)return;let t=b.dataset.save;saved=saved.includes(t)?saved.filter(x=>x!==t):[...saved,t];localStorage.setItem("marineSaved",JSON.stringify(saved));render()});
+$("search").addEventListener("input",render);$("clear").onclick=()=>{$("search").value="";render()};
+async function refresh(){
+ $("updateStatus").textContent="RSSニュースを取得しています…";
+ const feeds=["https://www.mhi.com/news/rss.xml","https://www.marinelink.com/rss/news","https://www.ship-technology.com/feed/"];
+ let found=[], errors=0;
+ for(const feed of feeds){try{
+  const api="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed);
+  const r=await fetch(api);if(!r.ok)throw Error("HTTP");const j=await r.json();
+  if(j.status!=="ok")throw Error("RSS");
+  for(const x of (j.items||[]).slice(0,8)){found.push({cat:/engine|fuel|motor|機関/i.test(x.title+" "+x.description)?"舶用エンジン":"造船・新造船",area:"海外・国内",date:(x.pubDate||"").slice(0,10),title:x.title,summary:(x.description||"").replace(/<[^>]*>/g," ").slice(0,240),source:j.feed?.title||"RSS",url:x.link})}
+ }catch{errors++}}
+ if(found.length){articles=found.sort((a,b)=>b.date.localeCompare(a.date));category="すべて";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.cat==="すべて"));$("updateStatus").textContent=`RSSから${found.length}件を取得しました。取得元の分類は簡易判定です。記事内容・日付はリンク先で確認してください。`}
+ else {$("updateStatus").textContent="RSSを取得できませんでした。通信環境またはRSS提供元の仕様による可能性があります。初期掲載ニュースを表示しています。"}
+ render();
+}
+$("refresh").onclick=refresh;
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script>
+</body></html>
